@@ -8,6 +8,12 @@ So adding a huge (and it would be huge) system for handling Git, or SFTP, or Dri
 
 Instead, Caret will continue to work well within an ecosystem of dedicated software, as with the UNIX philosophy of small, chainable tools. Although it is not built-in, Caret already works very well with Git tools (either the native version or any Chrome App that can watch a directory) by virtue of simply being a well-behaved file editor. Likewise for SFTP: Caret supports SSHFS on systems that can use it, simply by opening the folder that it creates.
 
+Some bugs have been reported against network file support, depending on the adapter. By default, Caret will reload files when it sees changes on the hard drive, and in some cases the network driver will report a change and present Caret with a 0-length file. This means Caret will reload an empty file. If auto-save is turned on, this will result in a lack of work. If you are working on a network drive that may not be reliable, I highly recommend disabling auto reload in the user preferences, and possibly also disabling auto save.
+
+## Chrome OS
+
+The good news, on Chrome OS, is that Google has begun adding alternate file system support, which means that developers can build adapters for their preferred network drive. Check out [SFTP File System](https://chrome.google.com/webstore/detail/sftp-file-system/gbheifiifcfekkamhepkeogobihicgmn?hl=en) for one example, but there are others as well. 
+
 ## Drive Support
 
 Drive support is a special case, since there are existing APIs for saving files to Drive. Unfortunately, the API for managing these files is completely different from the API used in other parts of the system. Luckily, there's a workaround.
