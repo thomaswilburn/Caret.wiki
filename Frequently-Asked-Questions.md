@@ -9,9 +9,21 @@ Indirectly, yes. Caret is capable of saving to anything that looks like a local 
 
 If Ace supports it, Caret can as well. By default, to keep the package size down, not all languages are shipped, but they can be added pretty easily. File an issue (including the file extensions that should be associated with that syntax) and I'll get it added.
 
+### Why does Caret open non-text files on Chrome OS?
+
+To avoid the limit on extensions that Chrome apps are allowed to register for, Caret simply registers for wildcard types on Chrome OS. This has the odd side effect that the OS will make it a default option for some files it doesn't open well, such as .zip archives. To fix this, use the "Open With" menu item in the Files app to reassign those files to your preferred handler.
+
+### How do I run the code that I write in Caret?
+
+Unfortunately, Caret can't actually run any code, only edit it. Consult the documentation for the programming language of your choice to find out how to actually execute it. Note that on Chrome OS, some languages can't be run without installing additional apps or switching your machine into developer mode.
+
 ### Does Caret support plugins?
 
 Yes! You can send Caret commands through the standard Chrome app messaging system. A list of commands is available [here](https://github.com/thomaswilburn/Caret/wiki/Commands). You can also send messages from Caret to external applications from a keystroke or menu item: look at the External API settings file for more information.
+
+### How do I uninstall Caret?
+
+Like all Chrome apps, Caret is not installed through your operating system's default installation mechanism (unless you are using Chrome OS). If you want to get rid of it, we're sad to see you go, but it's easy enough to do. Open Chrome or the Chrome Apps Launcher, right click on the Caret icon, and choose "Remove from Chrome" or "Uninstall" to delete it.
 
 ### Can Caret open files from the command line?
 
